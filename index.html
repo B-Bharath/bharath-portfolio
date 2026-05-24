@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bharath Reddy | MuleSoft Integration Developer</title>
+    <meta
+      name="description"
+      content="Senior MuleSoft Integration Developer and API Integration Specialist focused on secure enterprise APIs, MuleSoft delivery, AWS cloud integration, API-led architecture, and production-ready integrations."
+    />
+    <style>
+      :root {
+        --ink: #071018;
+        --graphite: #172330;
+        --muted: #5d6b78;
+        --line: #d9e3ec;
+        --paper: #f6f9fc;
+        --white: #ffffff;
+        --blue: #155bd5;
+        --teal: #0b9ea9;
+        --amber: #d79a19;
+        --shadow: 0 24px 70px rgba(7, 16, 24, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(217, 227, 236, 0.85);
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-inner {
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .mark {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        color: var(--white);
+        background: linear-gradient(135deg, var(--ink), var(--blue));
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-links a {
+        border-radius: 8px;
+        padding: 9px 12px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus {
+        color: var(--ink);
+        background: #eef4fa;
+      }
+
+      .hero {
+        background:
+          radial-gradient(circle at 85% 18%, rgba(11, 158, 169, 0.18), transparent 28%),
+          radial-gradient(circle at 20% 10%, rgba(21, 91, 213, 0.12), transparent 30%),
+          var(--white);
+      }
+
+      .hero-grid {
+        min-height: calc(100svh - 68px);
+        display: grid;
+        grid-template-columns: 1.03fr 0.97fr;
+        gap: 56px;
+        align-items: center;
+        padding: 72px 0;
+      }
+
+      .eyebrow {
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 800px;
+        margin-bottom: 24px;
+        font-size: clamp(34px, 4.8vw, 58px);
+        line-height: 1.04;
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin-bottom: 16px;
+        font-size: clamp(30px, 4vw, 46px);
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+
+      h3 {
+        margin-bottom: 10px;
+        font-size: 19px;
+        line-height: 1.25;
+      }
+
+      .lead {
+        max-width: 680px;
+        color: var(--muted);
+        font-size: 19px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        min-height: 48px;
+        padding: 0 18px;
+        font-size: 15px;
+        font-weight: 800;
+        border: 1px solid transparent;
+      }
+
+      .button.primary {
+        color: var(--white);
+        background: var(--blue);
+        box-shadow: 0 14px 32px rgba(21, 91, 213, 0.22);
+      }
+
+      .button.secondary {
+        color: var(--ink);
+        background: var(--white);
+        border-color: var(--line);
+      }
+
+      .signal-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 44px;
+        padding-top: 28px;
+        border-top: 1px solid var(--line);
+      }
+
+      .signal strong {
+        display: block;
+        font-size: 22px;
+      }
+
+      .signal span {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .visual {
+        position: relative;
+        min-height: 540px;
+        overflow: hidden;
+        border-radius: 10px;
+        background:
+          linear-gradient(135deg, rgba(7, 16, 24, 0.84), rgba(13, 44, 75, 0.6)),
+          url("integration-hero.png") center / cover;
+        box-shadow: var(--shadow);
+      }
+
+      .visual-card {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        bottom: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        padding: 22px;
+        color: var(--white);
+        background: rgba(7, 16, 24, 0.68);
+        backdrop-filter: blur(18px);
+      }
+
+      .visual-card p {
+        margin-bottom: 0;
+        color: #d8e6f4;
+      }
+
+      section {
+        padding: 86px 0;
+      }
+
+      .section-head {
+        max-width: 760px;
+        margin-bottom: 36px;
+      }
+
+      .section-head p {
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 0.78fr 1fr;
+        gap: 56px;
+        align-items: start;
+      }
+
+      .story {
+        color: #314150;
+        font-size: 18px;
+      }
+
+      .story p {
+        margin-bottom: 20px;
+      }
+
+      .profile-card {
+        position: sticky;
+        top: 96px;
+        overflow: hidden;
+      }
+
+      .profile-visual {
+        position: relative;
+        min-height: 340px;
+        overflow: hidden;
+        border-radius: 10px 10px 0 0;
+        background:
+          linear-gradient(180deg, rgba(5, 11, 18, 0.04), rgba(5, 11, 18, 0.18)),
+          url("mulesoft-architecture-map.png") center / cover;
+      }
+
+      .profile-visual::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 48%, transparent 0 32%, rgba(0, 0, 0, 0.08) 58%, rgba(0, 0, 0, 0.34) 100%);
+        pointer-events: none;
+      }
+
+      .profile-visual::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 44%, rgba(0, 0, 0, 0.2));
+        pointer-events: none;
+      }
+
+      .branch-label,
+      .center-label {
+        position: absolute;
+        z-index: 2;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        color: #ffffff;
+        background: rgba(5, 11, 18, 0.58);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 18px rgba(71, 215, 223, 0.18);
+        backdrop-filter: blur(14px);
+        font-size: 12px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+
+      .branch-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 10px;
+      }
+
+      .label-icon {
+        width: 24px;
+        height: 20px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #071018;
+        background: linear-gradient(135deg, #ffffff, #47d7df);
+        box-shadow: 0 0 14px rgba(71, 215, 223, 0.42);
+        font-size: 12px;
+        font-weight: 1000;
+        line-height: 1;
+      }
+
+      .icon-salesforce {
+        color: #ffffff;
+        background: linear-gradient(135deg, #00a1e0, #155bd5);
+      }
+
+      .icon-aws {
+        color: #071018;
+        background: linear-gradient(135deg, #ffcf62, #ff9900);
+      }
+
+      .icon-healthcare {
+        color: #ffffff;
+        background: linear-gradient(135deg, #15b8a6, #155bd5);
+      }
+
+      .icon-database {
+        color: #ffffff;
+        background: linear-gradient(135deg, #64748b, #0f172a);
+      }
+
+      .center-label {
+        left: 50%;
+        top: 48%;
+        padding: 10px 13px;
+        transform: translate(-50%, -50%);
+        background: rgba(21, 91, 213, 0.74);
+      }
+
+      .label-kafka {
+        left: 8%;
+        top: 16%;
+      }
+
+      .label-mcp {
+        left: 18%;
+        top: 51%;
+      }
+
+      .label-salesforce {
+        right: 6%;
+        top: 16%;
+      }
+
+      .label-healthcare {
+        right: 4%;
+        top: 49%;
+      }
+
+      .label-databases {
+        left: 8%;
+        bottom: 12%;
+      }
+
+      .label-aws {
+        right: 8%;
+        bottom: 12%;
+      }
+
+      .label-apis {
+        left: 43%;
+        top: 8%;
+      }
+
+      .label-microservices {
+        left: 40%;
+        bottom: 8%;
+      }
+
+      .integration-map {
+        width: 100%;
+        height: 340px;
+        display: block;
+      }
+
+      .map-line {
+        stroke: url(#lineGradient);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        filter: drop-shadow(0 0 8px rgba(71, 215, 223, 0.55));
+      }
+
+      .map-node {
+        fill: rgba(255, 255, 255, 0.105);
+        stroke: rgba(255, 255, 255, 0.28);
+        stroke-width: 1.5;
+        filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.2));
+      }
+
+      .map-hub {
+        fill: url(#hubGradient);
+        stroke: rgba(255, 255, 255, 0.5);
+        stroke-width: 2;
+        filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 26px rgba(71, 215, 223, 0.36));
+      }
+
+      .map-label {
+        fill: #ffffff;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        text-anchor: middle;
+      }
+
+      .map-small {
+        fill: #c9d9e8;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .map-orbit {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.13);
+        stroke-width: 1.2;
+      }
+
+      .profile-body {
+        padding: 24px;
+      }
+
+      .profile-body p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--white);
+        box-shadow: 0 16px 46px rgba(7, 16, 24, 0.06);
+      }
+
+      .panel.pad {
+        padding: 28px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .chip {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 11px;
+        color: #304050;
+        background: #f8fbfe;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 24px;
+        background: var(--white);
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow);
+      }
+
+      .icon {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        color: var(--blue);
+        background: #eef5ff;
+        font-weight: 900;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .dark {
+        color: var(--white);
+        background: var(--ink);
+      }
+
+      .dark .eyebrow {
+        color: #47d7df;
+      }
+
+      .dark .section-head p,
+      .dark .card p {
+        color: #bdcad6;
+      }
+
+      .dark .card {
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.045);
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .work-link {
+        min-height: 250px;
+        color: var(--white);
+      }
+
+      .work-link small {
+        color: #47d7df;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .quote-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      blockquote {
+        margin: 0;
+        color: #314150;
+        font-size: 19px;
+      }
+
+      .contact-band {
+        padding: 72px 0;
+        color: var(--white);
+        background:
+          linear-gradient(120deg, rgba(7, 16, 24, 0.96), rgba(20, 87, 217, 0.86)),
+          var(--ink);
+      }
+
+      .contact-inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .contact-inner p {
+        max-width: 680px;
+        color: #d8e6f4;
+      }
+
+      footer {
+        padding: 34px 0;
+        color: #bdcad6;
+        background: var(--ink);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      footer .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      footer a {
+        color: var(--white);
+        font-weight: 800;
+      }
+
+      @media (max-width: 900px) {
+        .nav-inner {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 14px 0;
+        }
+
+        .nav-links {
+          width: 100%;
+          overflow-x: auto;
+          padding-bottom: 2px;
+        }
+
+        .hero-grid,
+        .split,
+        .contact-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-grid {
+          min-height: auto;
+          padding: 48px 0;
+        }
+
+        .visual {
+          min-height: 420px;
+        }
+
+        .profile-card {
+          position: static;
+        }
+
+        .cards,
+        .work-grid,
+        .quote-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 620px) {
+        .wrap {
+          width: min(100% - 28px, 1120px);
+        }
+
+        section {
+          padding: 62px 0;
+        }
+
+        .cards,
+        .work-grid,
+        .quote-grid,
+        .signal-row {
+          grid-template-columns: 1fr;
+        }
+
+        .visual {
+          min-height: 360px;
+        }
+
+        .visual-card {
+          left: 16px;
+          right: 16px;
+          bottom: 16px;
+          padding: 18px;
+        }
+
+        .branch-label,
+        .center-label {
+          font-size: 10px;
+          padding: 7px 8px;
+        }
+
+        footer .wrap {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top" aria-label="Bharath Reddy home">
+          <span class="mark">BR</span>
+          <span>Bharath Reddy</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">Senior MuleSoft Integration Developer</p>
+            <!-- CUSTOMIZE: Tighten this headline if you want to target a specific job role or client segment. -->
+            <h1 id="hero-title">I build secure enterprise APIs that connect systems with confidence.</h1>
+            <p class="lead">
+              API-led architecture, Mule 4 delivery, AWS cloud integration, Salesforce connectivity, Java extensions,
+              RAML contracts, security patterns, and production-ready integrations for teams that need reliability after launch.
+            </p>
+            <div class="actions" aria-label="Primary actions">
+              <a class="button primary" href="#contact">Start a conversation</a>
+              <a class="button secondary" href="#work">View selected work</a>
+            </div>
+            <div class="signal-row" aria-label="Professional focus signals">
+              <div class="signal">
+                <strong>Mule 4</strong>
+                <span>Integration platform</span>
+              </div>
+              <div class="signal">
+                <strong>RAML</strong>
+                <span>API contracts</span>
+              </div>
+              <div class="signal">
+                <strong>mTLS/JWT</strong>
+                <span>Security patterns</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual" role="img" aria-label="Abstract secure enterprise API integration network">
+            <div class="visual-card">
+              <h2 style="font-size: 24px; margin-bottom: 8px;">Reliable bridges between systems, APIs, and teams.</h2>
+              <p>Designed for clarity in review, safety in production, and maintainability after handoff.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="wrap split">
+          <div class="story">
+            <!-- CUSTOMIZE: Add your certifications, industries, location, years of experience, or client domains here. -->
+            <p class="eyebrow">About</p>
+            <h2>Building reliable connections between enterprise systems.</h2>
+            <p>
+              I design, build, and support enterprise APIs and integration platforms. My work focuses on MuleSoft,
+              API-led connectivity, AWS cloud integration, secure system integration, Salesforce connectivity,
+              Java extensions, reliability patterns, and production-ready delivery practices.
+            </p>
+            <p>
+              I care about integration boundaries that are easy to reason about: clear contracts, clean transformations,
+              credential-safe configuration, meaningful errors, and documentation that helps the next engineer move faster.
+            </p>
+            <div class="panel pad">
+              <h3>Core stack</h3>
+              <div class="chips" aria-label="Technology stack">
+                <span class="chip">Mule 4</span>
+                <span class="chip">RAML</span>
+                <span class="chip">Anypoint Platform</span>
+                <span class="chip">Java</span>
+                <span class="chip">Maven</span>
+                <span class="chip">Salesforce</span>
+                <span class="chip">AWS</span>
+                <span class="chip">Apache Kafka</span>
+                <span class="chip">Docker</span>
+                <span class="chip">GitHub Actions</span>
+                <span class="chip">Postman</span>
+              </div>
+            </div>
+            <div class="panel pad" style="margin-top: 18px;">
+              <h3>Certifications</h3>
+              <div class="chips" aria-label="Professional certifications">
+                <span class="chip">MuleSoft Certified Developer - Level 1</span>
+                <span class="chip">AWS Certified Developer - Associate</span>
+              </div>
+            </div>
+          </div>
+          <div class="panel profile-card" aria-label="MuleSoft integration diagram connecting enterprise services">
+            <div class="profile-visual">
+              <span class="center-label">MuleSoft</span>
+              <span class="branch-label label-kafka"><span class="label-icon">K</span>Kafka</span>
+              <span class="branch-label label-mcp"><span class="label-icon">⌘</span>MCP</span>
+              <span class="branch-label label-salesforce"><span class="label-icon icon-salesforce">☁</span>Salesforce</span>
+              <span class="branch-label label-healthcare"><span class="label-icon icon-healthcare">+</span>Healthcare</span>
+              <span class="branch-label label-databases"><span class="label-icon icon-database">DB</span>Databases</span>
+              <span class="branch-label label-aws"><span class="label-icon icon-aws">☁</span>AWS</span>
+              <span class="branch-label label-apis"><span class="label-icon">↔</span>APIs</span>
+              <span class="branch-label label-microservices"><span class="label-icon">▦</span>Microservices</span>
+            </div>
+            <div class="profile-body">
+              <h2 style="font-size: 24px; margin-bottom: 8px;">MuleSoft-centered enterprise connectivity.</h2>
+              <p>Branching integrations across Kafka, MCP, Salesforce, healthcare systems, databases, AWS, APIs, and services.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Services</p>
+            <h2>Where I can help integration teams.</h2>
+            <p>
+              This section is shaped for hiring teams, API platform leaders, and engineering partners evaluating
+              hands-on enterprise integration depth.
+            </p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <div class="icon">01</div>
+              <h3>API-led architecture</h3>
+              <p>System, process, and experience APIs with RAML contracts and reusable integration boundaries.</p>
+            </article>
+            <article class="card">
+              <div class="icon">02</div>
+              <h3>Enterprise integration</h3>
+              <p>Mule 4 flows connecting Salesforce, databases, queues, partner APIs, and internal platforms.</p>
+            </article>
+            <article class="card">
+              <div class="icon">03</div>
+              <h3>Security governance</h3>
+              <p>TLS, mutual TLS, JWT/RSA, secure property handling, credential hygiene, and API policies.</p>
+            </article>
+            <article class="card">
+              <div class="icon">04</div>
+              <h3>Production readiness</h3>
+              <p>Error handling, observability, retries, batch processing, CI/CD thinking, and deployment notes.</p>
+            </article>
+            <article class="card">
+              <div class="icon">05</div>
+              <h3>AWS cloud integration</h3>
+              <p>Cloud-aware API delivery using AWS developer knowledge across integration, security, and deployment workflows.</p>
+            </article>
+            <article class="card">
+              <div class="icon">06</div>
+              <h3>Certified delivery</h3>
+              <p>MuleSoft Developer Level 1 and AWS Certified Developer Associate credentials supporting hands-on delivery.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="dark">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Selected work</p>
+            <h2>Proof through focused public projects.</h2>
+            <p>
+              The best developer portfolios make credibility easy to scan. These projects highlight security,
+              API-first design, Java extensions, batch processing, and AI integration learning.
+            </p>
+          </div>
+          <div class="work-grid">
+            <a class="card work-link" href="https://github.com/B-Bharath/jwt-rsa-demo">
+              <small>Security</small>
+              <h3>jwt-rsa-demo</h3>
+              <p>Signed token implementation patterns for API security with JWT/RSA.</p>
+            </a>
+            <a class="card work-link" href="https://github.com/B-Bharath/core-calculator">
+              <small>Mule + Java</small>
+              <h3>core-calculator</h3>
+              <p>Mule 4 flow design using custom Java extension logic in a reviewable example.</p>
+            </a>
+            <a class="card work-link" href="https://github.com/B-Bharath/2-way-SSL">
+              <small>mTLS</small>
+              <h3>2-way-SSL</h3>
+              <p>Client and server certificate validation patterns for secure transport.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-band">
+        <div class="wrap contact-inner">
+          <div>
+            <p class="eyebrow" style="color: #47d7df;">Contact</p>
+            <h2>Let us talk about reliable API integration work.</h2>
+            <p>
+              Available for MuleSoft/API integration roles, AWS-connected delivery conversations, platform work, and
+              technical collaboration.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="https://www.linkedin.com/in/bharathkrb/">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© Bharath Reddy. Built as a local portfolio concept.</span>
+        <a href="https://github.com/B-Bharath">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
